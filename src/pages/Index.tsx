@@ -1,12 +1,17 @@
 import { useNavigate } from "react-router-dom";
-import { Gift, Volume2, VolumeX } from "lucide-react";
+import { Gift } from "lucide-react";
 import Confetti from "@/components/Confetti";
 import { Button } from "@/components/ui/button";
 import { useSoundManager } from "@/hooks/useSoundManager";
 import { useEffect } from "react";
 const Index = () => {
   const navigate = useNavigate();
-  const { toggle, isPlaying } = useSoundManager("/sounds/yippee-cat.mp3", false);
+  const { play } = useSoundManager("/sounds/yippee-cat.mp3", false);
+
+  // Auto-play sound on component mount
+  useEffect(() => {
+    play();
+  }, [play]);
   
   const handleGiftClick = () => {
     navigate("/gift");
@@ -25,23 +30,6 @@ const Index = () => {
 
       {/* Confetti Animation */}
       <Confetti />
-
-      {/* Sound Toggle Button */}
-      <div className="fixed top-4 right-4 z-50">
-        <Button
-          onClick={toggle}
-          variant="secondary"
-          size="icon"
-          className={`rounded-full backdrop-blur-sm border transition-all duration-300 ${
-            isPlaying 
-              ? 'bg-green-500/30 border-green-400/50 hover:bg-green-500/40 animate-pulse' 
-              : 'bg-white/20 border-white/30 hover:bg-white/30'
-          }`}
-          title={isPlaying ? 'Sound ON - Click to mute' : 'Sound OFF - Click to play'}
-        >
-          {isPlaying ? <Volume2 className="h-5 w-5 text-green-300" /> : <VolumeX className="h-5 w-5 text-white" />}
-        </Button>
-      </div>
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen items-center justify-center p-4">
